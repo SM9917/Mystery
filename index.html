@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE BLACKWOOD PROTOCOL // Tactical Interface v2.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- APPLICATION GRID MONITOR -->
+    <main class="terminal-shell" aria-label="Blackwood Tactical Intelligence Terminal">
+        
+        <!-- TOP CONTROL SYSTEM META BAR -->
+        <header class="system-bar">
+            <div class="sys-title">
+                <span class="active-beacon" aria-hidden="true"></span>
+                <span>SYSTEM://B_WOOD_RECON_OS_v2.06</span>
+            </div>
+            <div class="sys-coordinate">LOC: 77.42°N // GRID_SECURE</div>
+            <div class="sys-alert animate-pulse" role="alert">CRITICAL EXTRALIMITAL CONTAINMENT BREACH</div>
+        </header>
+
+        <!-- PRIMARY INTERACTION WORKSPACE -->
+        <div class="workspace-deck">
+            
+            <!-- CONTROLS COLUMN (LEFT) -->
+            <section class="control-viewport" aria-label="Tactical Environmental Mapping">
+                
+                <!-- OUTPOST COMPONENT MAP LAYER -->
+                <div class="panel-view active" id="pane-map" aria-hidden="false">
+                    <div class="blueprint-grid">
+                        <div class="blueprint-scanlines"></div>
+                        
+                        <button class="sector-node medical-node" data-intel="vanderbilt" type="button" aria-label="Scan Medical Wing">
+                            <span class="node-idx">SEC_01 // MED</span>
+                            <span class="node-title">BIO-MEDICAL LAB</span>
+                            <span class="node-state state-online">DR. VANDERBILT [ONLINE]</span>
+                        </button>
+
+                        <button class="sector-node security-node" data-intel="marlowe" type="button" aria-label="Scan Security Core">
+                            <span class="node-idx">SEC_02 // SEC</span>
+                            <span class="node-title">COMMAND / ARMORY</span>
+                            <span class="node-state state-online">CHIEF MARLOWE [ONLINE]</span>
+                        </button>
+
+                        <button class="sector-node comms-node" data-intel="kovacs" type="button" aria-label="Scan Comms Array">
+                            <span class="node-idx">SEC_03 // COM</span>
+                            <span class="node-title">SATELLITE DOWNLINK</span>
+                            <span class="node-state state-warning">TECH KOVACS [STRESSED]</span>
+                        </button>
+
+                        <button class="sector-node server-node breach-node" data-intel="scene" type="button" aria-label="Scan Mainframe Core Crime Scene">
+                            <div class="breach-banner">BREACH LOCATION</div>
+                            <span class="node-idx">SEC_04 // SRV</span>
+                            <span class="node-title">MAINFRAME CORE</span>
+                            <span class="node-state state-danger">DR. VANCE [DISCONNECTED]</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- OUTPOST EVIDENCE GALLERY LAYER -->
+                <div class="panel-view" id="pane-evidence" aria-hidden="true">
+                    <div class="vault-gallery">
+                        
+                        <button class="evidence-asset" data-intel="keycard" type="button" aria-label="Inspect Retinal Authorization Keycard">
+                            <div class="asset-canvas asset-card-gfx">
+                                <div class="asset-laser"></div>
+                                <div class="asset-crosshair"></div>
+                            </div>
+                            <div class="asset-footer">
+                                <span class="asset-uid">REF_09A // CRYPTO_KEY</span>
+                                <span class="asset-status">Retinal Match Complete</span>
+                            </div>
+                        </button>
+
+                        <button class="evidence-asset" data-intel="logs" type="button" aria-label="Inspect Thermal Power Core Logs">
+                            <div class="asset-canvas asset-log-gfx">
+                                <div class="asset-laser"></div>
+                                <div class="asset-crosshair"></div>
+                            </div>
+                            <div class="asset-footer">
+                                <span class="asset-uid">SYS_LOG // THERMAL_SPIKE</span>
+                                <span class="asset-status">Core Dump Decrypted</span>
+                            </div>
+                        </button>
+
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- TELEMETRY FEED VIEWPORT (RIGHT) -->
+            <section class="telemetry-deck" aria-label="Data Analytics Output Stream">
+                
+                <!-- TERMINAL MODE NAV BUTTONS -->
+                <nav class="telemetry-tabs" role="tablist" aria-label="System Mode Selectors">
+                    <button class="tab-trigger active" data-mode="map" role="tab" aria-selected="true" aria-controls="pane-map" type="button">STATION BLUEPRINT</button>
+                    <button class="tab-trigger" data-mode="evidence" role="tab" aria-selected="false" aria-controls="pane-evidence" type="button">EVIDENCE VAULT</button>
+                </nav>
+
+                <!-- RUNTIME INJECTED FEED COMPONENT -->
+                <div class="telemetry-body" id="live-feed" aria-live="polite">
+                    <div class="telemetry-idle">
+                        <div class="idle-radar"></div>
+                        <h3>TERMINAL DIAGNOSTICS IDLE</h3>
+                        <p>Awaiting structural ping requests. Query an active facility module or select a secure vault asset to construct network telemetry transcripts.</p>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
